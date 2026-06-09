@@ -33,8 +33,8 @@ probes:
   readiness:
     enabled: true
     path: /
-    initialDelaySeconds: 5
-    periodSeconds: 5
+    initialDelaySeconds: 30
+    periodSeconds: 30
 
 # Graceful Termination
 gracefulTermination:
