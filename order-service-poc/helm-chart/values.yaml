@@ -1,0 +1,55 @@
+# Blue/Green Configuration
+version: blue
+activeVersion: blue
+
+# Image Configuration
+image:
+  repository: nginx
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# Replicas
+replicas: 2
+
+# Pod Labels
+podLabels:
+  app: order-svc
+  version: blue
+
+# Service Configuration
+service:
+  name: order-svc-lb
+  type: LoadBalancer
+  port: 80
+  targetPort: 8080
+
+# Health Probes
+probes:
+  liveness:
+    enabled: true
+    path: /
+    initialDelaySeconds: 5
+    periodSeconds: 10
+  readiness:
+    enabled: true
+    path: /
+    initialDelaySeconds: 5
+    periodSeconds: 5
+
+# Graceful Termination
+gracefulTermination:
+  terminationGracePeriodSeconds: 30
+
+# Pod Disruption Budget
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+# Resources
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi

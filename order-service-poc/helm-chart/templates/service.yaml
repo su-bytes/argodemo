@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.service.name }}
+  namespace: production
+  labels:
+    app: {{ .Values.podLabels.app }}
+spec:
+  type: {{ .Values.service.type }}
+  selector:
+    app: {{ .Values.podLabels.app }}
+    version: {{ .Values.activeVersion }}
+  ports:
+  - port: {{ .Values.service.port }}
+    targetPort: {{ .Values.service.targetPort }}
+    protocol: TCP
+    name: http

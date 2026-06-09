@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: order-svc-config
+  namespace: production
+data:
+  app.conf: |
+    server {
+        listen 8080;
+        location / {
+            return 200 "Order Service - {{ .Values.version }}\n";
+        }
+        location /health {
+            return 200 "OK";
+        }
+    }
